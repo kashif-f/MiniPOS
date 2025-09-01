@@ -1,0 +1,156 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | MiniPOS </title>
+    @Styles.Render("~/Content/css")
+    @Styles.Render("~/font-awesome/css")
+    @Styles.Render("~/plugins/sweetAlertStyles")
+    @Styles.Render("~/Content/plugins/iCheck/iCheckStyles")
+  
+
+    <style>
+        body
+        {
+            background:url('../../images/bg2.jpg') no-repeat center;
+            background-size:cover;
+        }
+        .pad-top
+        {
+            padding-top:100px;
+        }
+    </style>
+</head>
+<body>
+    <div class="middle-box text-center  animated fadeInDown pad-top">
+        <div>
+            <div class="ibox ibox-success">
+                <div class="ibox-title">
+                    <h3>Welcome - MiniPOS</h3>
+                    <p>
+                        Login to continue
+                    </p>
+                </div>
+                <div class="ibox-content">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon"><i class="fa fa-user text-navy"></i></div>
+                            <input type="text" id="txt_user" class="form-control" placeholder="Username" required="">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon"><i class="fa fa-lock text-navy"></i></div>
+                            <input type="password" id="txt_password" class="form-control" placeholder="Password" required="">
+                        </div>
+
+
+
+                    </div>
+                   
+                    <div class="form-group">
+                        <div id="checkbox" class="checkbox m-l-none"><label class="i-checks"> <input type="checkbox" id="chkRemember"><i></i> Remember me </label>
+                    </div>
+                    <div class="form-group">
+                        <a href="@Url.Action("Index","Home")" id="btn_login" class="btn btn-primary block full-width m-b">Login</a>
+                    </div>
+
+
+                </div>
+                <div class="ibox-footer">
+                    <p class="m-t"> <small>Enexol Enterprises PVT.LTD. &copy; 2018</small> </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/bootstrap")
+@Scripts.Render("~/plugins/slimScroll")
+@Scripts.Render("~/bundles/inspinia")
+@Scripts.Render("~/plugins/sweetAlert")
+@Scripts.Render("~/plugins/iCheck");
+<script>
+    $(document).ready(function () {
+        $('#btn_login').on('click', function (e) {
+            e.preventDefault();
+            var _username = $('#txt_user').val();
+            var _password = $('#txt_password').val();
+            var _checkbox = $('.icheckbox_square-green').hasClass('checked');
+            var _remember = '0';
+            if (_checkbox)
+            {
+                _remember = '1';
+            }
+            if(_username)
+            {
+
+                if(_password )
+                {
+                    $.ajax({
+                        url: '/Home/loginRequest',
+                        type: 'POST',
+                        data: { username: _username, password: _password, remember:_remember },
+                        success: function (data) {
+                            if(data.resultCode=='1100')
+                            {
+                                window.location = '@Url.Action("Index","Home")';
+                            }
+                            else if(data.resultCode=="1000")
+                            {
+                                swal({
+                                    title: "An Error Occurred",
+                                    text: "Please contact system admin",
+                                    type: "error"
+                                });
+                                console.error(data.remarks);
+                            }
+                            else
+                            {
+                                swal({
+                                    title: "Warning",
+                                    text: data.remarks,
+                                    type: "warning"
+                                });
+                            }
+                        },
+                        error: function (a, b, c) {
+                            swal({
+                                title: "Error",
+                                text: a+"->"+b+"->"+c,
+                                type: "error"
+                            });
+                        }
+                    });
+                }
+                else {
+                    swal({
+                        title: "Fields Missing",
+                        text: "Please provide password",
+                        type: "warning"
+                    });
+                }
+            }
+            else
+            {
+                swal({
+                    title: "Fields Missing",
+                    text: "Please provide username",
+                    type:"warning"
+                });
+            }
+        });
+        //Icheckbox..
+        $('#checkbox').iCheck({
+            checkboxClass: 'icheckbox_square-green',
+            radioClass: 'iradio_square-green',
+        });
+    });
+
+</script>

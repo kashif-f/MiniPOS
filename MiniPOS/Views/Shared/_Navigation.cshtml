@@ -1,0 +1,92 @@
+﻿<nav class="navbar-default navbar-static-side" role="navigation">
+    <div class="sidebar-collapse">
+        <ul class="nav metismenu" id="side-menu">
+            <li class="nav-header">
+                <div class="dropdown profile-element">
+                    <span>
+                        <img alt="image" class="img-circle" src="~/images/profile_small.jpg" />
+                    </span>
+                    <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                        <span class="clear">
+                            <span class="block m-t-xs">
+                                <strong class="font-bold" id="login_Name">@{string name = Request.Cookies["pos_user"]["name"].ToString();}@name</strong>
+                            </span> <span class="text-muted text-xs block">Profile <b class="caret"></b></span>
+                        </span>
+                    </a>
+                    <ul class="dropdown-menu animated fadeInRight m-t-xs">
+                        <li><a href="@Url.Action("Profile", "Home")">User Profile</a></li>
+                        <li><a href="#">Update Password</a></li>
+                        <li class="divider"></li>
+                        <li><a href="@Url.Action("Login", "Home")">Logout</a></li>
+                    </ul>
+                </div>
+                <div class="logo-element">
+                    <a href="@Url.Action("Index", "Home")">POS</a>
+                </div>
+            </li>
+            <li class="@Html.IsSelected(action: "Index")">
+                <a href="@Url.Action("Index", "Home")"><i class="fa fa-dashboard"></i> <span class="nav-label">Dashboard</span> </a>
+            </li>
+            <li class="@Html.IsSelected(controller: "Purchase")">
+                <a href="#"><i class="fa fa-cart-arrow-down"></i> <span class="nav-label">Purchase</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse @Html.IsSelected(controller: "Purchase", cssClass: "in")">
+                    <li class="@Html.IsSelected(action: "New")"><a href="@Url.Action("New", "Purchase")">New Purchase</a></li>
+                    <li class="@Html.IsSelected(action: "History")"><a href="@Url.Action("History", "Purchase")">Purchase History</a></li>
+                </ul>
+            </li>
+            <li class="@Html.IsSelected(controller: "Sale")">
+                <a href="#"><i class="fa fa-shopping-cart"></i> <span class="nav-label">Sales</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse @Html.IsSelected(controller: "Sale", cssClass: "in")">
+                    <li class="@Html.IsSelected(action: "New")"><a href="@Url.Action("New", "Sale")">New Sale</a></li>
+                    <li class="@Html.IsSelected(action: "History")"><a href="@Url.Action("History", "Sale")">Sale History</a></li>
+                </ul>
+            </li>
+            <li class="@Html.IsSelected(controller: "Stock")">
+                <a href="#"><i class="fa fa-cubes"></i> <span class="nav-label">Stock</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse @Html.IsSelected(controller: "Stock", cssClass: "in")">
+                    <li class="@Html.IsSelected(action: "Ledger")"><a href="@Url.Action("Ledger", "Stock")">Stock Ledger</a></li>
+                    <li class="@Html.IsSelected(action: "Report")"><a href="@Url.Action("Report", "Stock")">Stock Report</a></li>
+                </ul>
+            </li>
+            <li class="@Html.IsSelected(controller: "Finances")">
+                <a href="#"><i class="fa fa-calculator"></i> <span class="nav-label">Finances</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse @Html.IsSelected(controller: "Finances", cssClass: "in")">
+                    <li class="@Html.IsSelected(action: "Capital")"><a href="@Url.Action("Capital", "Finances")">Capital</a></li>
+                    <li class="@Html.IsSelected(action: "Expense")"><a href="@Url.Action("Expense", "Finances")">Expenses</a></li>
+                    <li class="@Html.IsSelected(action: "Income")"><a href="@Url.Action("Income", "Finances")">Income</a></li>
+                    <li class="@Html.IsSelected(action: "ExpenseCategory")"><a href="@Url.Action("ExpenseCategory", "Finances")">Expense Heads</a></li>
+                    <li class="@Html.IsSelected(action: "IncomeCategory")"><a href="@Url.Action("IncomeCategory", "Finances")">Income Heads</a></li>
+                    <li class="@Html.IsSelected(action: "Ledger")"><a href="@Url.Action("Ledger", "Finances")">General Ledger</a></li>
+                    <li class="@Html.IsSelected(action: "BalanceSheet")"><a href="@Url.Action("BalanceSheet", "Finances")">Balance Sheet</a></li>
+                    <li class="@Html.IsSelected(action: "ProfitLoss")"><a href="@Url.Action("ProfitLoss", "Finances")">Profit/Loss</a></li>
+                    <li class="@Html.IsSelected(action: "IncomeStatement")"><a href="@Url.Action("IncomeStatement", "Finances")">Income Statement</a></li>
+                    <li class="@Html.IsSelected(action: "ExpenseSheet")"><a href="@Url.Action("ExpenseSheet", "Finances")">Expense Sheet</a></li>
+                    <li class="@Html.IsSelected(action: "CustomerOutstanding")"><a href="@Url.Action("CustomerOutstanding", "Finances")">Customer Outstandings</a></li>
+                    <li class="@Html.IsSelected(action: "SupplierOutstanding")"><a href="@Url.Action("SupplierOutstanding", "Finances")">Supplier Outstandings</a></li>
+                </ul>
+            </li>
+            <li class="@Html.IsSelected(controller: "Management")">
+                <a href="#"><i class="fa fa-gears"></i> <span class="nav-label">Management</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse @Html.IsSelected(controller: "Management", cssClass: "in")">
+                    <li class="@Html.IsSelected(action: "Comapny")"><a href="@Url.Action("Comapny", "Management")">Company Profile</a></li>
+                    <li class="@Html.IsSelected(action: "Brands")"><a href="@Url.Action("Brands", "Management")">Brands</a></li>
+                    <li class="@Html.IsSelected(action: "Products")"><a href="@Url.Action("Products", "Management")">Products</a></li>
+                    <li class="@Html.IsSelected(action: "SKU")"><a href="@Url.Action("SKU", "Management")">SKU</a></li>
+                    <li class="@Html.IsSelected(action: "Suppliers")"><a href="@Url.Action("Suppliers", "Management")">Suppliers</a></li>
+                    <li class="@Html.IsSelected(action: "Customers")"><a href="@Url.Action("Customers", "Management")">Customer</a></li>
+                    <li class="@Html.IsSelected(action: "Users")"><a href="@Url.Action("Users", "Management")">Users</a></li>
+                </ul>
+            </li>
+            <li class="@Html.IsSelected(controller: "Reporting")">
+                <a href="#"><i class="fa fa-line-chart"></i> <span class="nav-label">Reporting</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse @Html.IsSelected(controller: "Reporting", cssClass: "in")">
+                    <li class="@Html.IsSelected(action: "StockReport")"><a href="@Url.Action("StockReport", "Reporting")">Stock Report</a></li>
+                    <li class="@Html.IsSelected(action: "PurchaseReport")"><a href="@Url.Action("PurchaseReport", "Reporting")">Purchase Report</a></li>
+                    <li class="@Html.IsSelected(action: "SaleReport")"><a href="@Url.Action("SaleReport", "Reporting")">Sale Report</a></li>
+                    <li class="@Html.IsSelected(action: "IncomeReport")"><a href="@Url.Action("IncomeReport", "Reporting")">Income Report</a></li>
+                    <li class="@Html.IsSelected(action: "ExpenseReport")"><a href="@Url.Action("ExpenseReport", "Reporting")">Expense History</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</nav>

@@ -1,0 +1,304 @@
+﻿@{
+    ViewBag.Title = "Sale";
+}
+@section Styles
+{
+    @Styles.Render("~/plugins/datepicker")
+    @Styles.Render("~/plugins/select2")
+    @Styles.Render("~/plugins/datatable")
+    @Styles.Render("~/plugins/sweetAlertStyles")
+
+}
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+
+        <div class="col-lg-8">
+            <div class="ibox float-e-margins ibox-primary" id="ibox2">
+                <div class="ibox-title">
+                    <h5>Search Product</h5>
+                    <div class="ibox-tools">
+                        <a class="collapse-link">
+                            <i class="fa fa-chevron-up"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="input-group">
+                                <div class="input-group-addon">
+                                    <i class="fa fa-search"></i>
+                                </div>
+                                <input type="text" class="form-control" value="" />
+                                <a href="#" data-target='#product-model' data-toggle='modal' class="input-group-addon">
+                                    <i class="fa fa-table"></i>
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ibox float-e-margins ibox-primary" id="ibox2">
+                <div class="ibox-title">
+                    <h5>Sale List</h5>
+                    <div class="ibox-tools">
+                        <a class="fullscreen-link">
+                            <i class="fa fa-expand"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="ibox-content">
+                    <div class="sk-spinner sk-spinner-fading-circle sk-loading">
+                        <div class="sk-circle1 sk-circle"></div>
+                        <div class="sk-circle2 sk-circle"></div>
+                        <div class="sk-circle3 sk-circle"></div>
+                        <div class="sk-circle4 sk-circle"></div>
+                        <div class="sk-circle5 sk-circle"></div>
+                        <div class="sk-circle6 sk-circle"></div>
+                        <div class="sk-circle7 sk-circle"></div>
+                        <div class="sk-circle8 sk-circle"></div>
+                        <div class="sk-circle9 sk-circle"></div>
+                        <div class="sk-circle10 sk-circle"></div>
+                        <div class="sk-circle11 sk-circle"></div>
+                        <div class="sk-circle12 sk-circle"></div>
+                    </div>
+                    <table class="table table-bordered table-hover table-responsive" id="SaleList"></table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="ibox ibox-success">
+                <div class="ibox-title">
+                    <h5>Customer Details</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label">
+                                    Select Customer
+                                </label>
+                                <div class="form-group">
+                                    <select id="CustomerList" class="dropdownlist form-control" data-placeholder="Select Customer"></select>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ibox ibox-success">
+                <div class="ibox-title">
+                    <h5>Sale Details</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label">
+                                    Sale Date
+                                </label>
+                                <input type="text" placeholder="Enter Sale Date" class="form-control datepick" readonly value="" />
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label">
+                                    Sub Total
+                                </label>
+                                <input type="number" placeholder="Enter Sub Total" readonly class="form-control" value="0" />
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label">
+                                    Previous Outstandings
+                                </label>
+                                <input type="number" placeholder="Enter Outstandings" readonly class="form-control" value="0" />
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label">
+                                    Total
+                                </label>
+                                <input type="number" placeholder="Enter Total" readonly class="form-control" value="0" />
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label">
+                                    Amount Paid
+                                </label>
+                                <input type="number" placeholder="Enter Amount Paid" class="form-control" value="0" />
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label">
+                                    Payment Procedure
+                                </label>
+                                <select class="form-control" id="paymentType">
+                                    <option value="0">Cash</option>
+                                    <option value="1">Cheque</option>
+                                </select>
+                            </div>
+                            <div class="row bg-info" id="chequeDetails">
+                                <div class="col-md-12">
+                                    <h5>
+                                        Cheque Details
+                                    </h5>
+                                    <div class="form-group">
+                                        <label>Cheque #</label>
+                                        <input type="text" placeholder="Enter Cheque Number" class="form-control" value="" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Cheque Date</label>
+                                        <input type="text" placeholder="Enter Cheque Date" class="form-control datepick" readonly value="" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ibox-footer">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <a href="#" id="addSale" class="btn btn-warning center-block">Confirm Sale</a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="product-model" role="dialog" tabindex="-1" aria-labelledby="product-model" aria-hidden="true">
+        <div class="modal-dialog  modal-lg ">
+            <div class="modal-content">
+
+                <!--Modal header-->
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><i class="pci-cross pci-circle"></i></button>
+                    <h2 class="modal-title">Product List</h2>
+                </div>
+
+                <!--Modal body-->
+                <div class="modal-body">
+                    <table class="table table-bordered table-hover table-responsive" id="ProductList"></table>
+                </div>
+
+                <!--Modal footer-->
+                <div class="modal-footer">
+                    <button class="btn btn-primary" type="button">Process</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts
+{
+    @Scripts.Render("~/bundles/datepicker")
+    @Scripts.Render("~/bundles/select2")
+    @Scripts.Render("~/bundles/datatable")
+    @Scripts.Render("~/plugins/sweetAlert")
+    <script>
+        $(document).ready(function () {
+            $('#chequeDetails').hide();
+            $('.datepick').datepicker({ autoclose: true }).datepicker("setDate", new Date());
+            $('.dropdownlist').select2({
+                allowClear: false,
+                selectOnClose: true
+            });
+            var dbData = [{ "product_id": 1, "product_name": 'Eggs', "product_quantity": 2, "product_price": 10 }];
+            Dtable = $('#SaleList').DataTable({
+                dom: 'rt<"tableBottom"i>',
+                scrollY: 420,
+                paging: false,
+                scrollX: true,
+                data: dbData,
+                "columns": [
+                    {
+                        "title": 'Action',
+                        "defaultContent": '<div class="btn-group"><a href="#" class="btn btn-sm btn-danger"><i class="fa fa-trash"></i></a></div>'
+                    },
+                    {
+                        title: 'Sr', render: function (data, type, row, meta) {
+                            return meta.row + meta.settings._iDisplayStart + 1;
+                        }
+                    },
+                    {
+                        title: 'Product Name', render: function (data, type, row, meta) {
+                            return "<input type='hidden' value='" + row.product_id + "'/><span style='overflow-wrap: break-word;width:200px;display:block;'>" + row.product_name + "</span>";
+                        },
+                    },
+                    {
+                        title: 'Quantity', render: function (data, type, row, meta) {
+                            return "<input type='number' class='form-control' value='" + row.product_quantity + "'/>";
+                        },
+                    },
+                    {
+                        title: 'Price', render: function (data, type, row, meta) {
+                            return "<input type='number' class='form-control' value='" + row.product_price + "'/>";
+                        },
+                    },
+                    {
+                        title: 'Total', render: function (data, type, row, meta) {
+                            var total = row.product_quantity * row.product_price;
+                            return "<input type='number' class='form-control' value='" + total + "'/>";
+                        },
+                    },
+                ]
+            });
+            Dtable2 = $('#ProductList').DataTable({
+                dom: '<"tableTop"l><f>rt<"tableBottom"i><p>',
+                autoWidth: true,
+                "lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "All"]],
+                "ajax": {
+                    url: '/Management/fetchProductList',
+                    type: 'POST',
+                    "beforeSend": function () { $('#ibox2').children('.ibox-content').toggleClass('sk-loading') },
+                    "complete": function () { $('#ibox2').children('.ibox-content').toggleClass('sk-loading') },
+                    dataSrc: function (data) {
+                        if (data) {
+                            if (data[0].resultCode == "1100")
+                                return data;
+                            else {
+                                swal({
+                                    title: "Info",
+                                    text: data[0].remarks,
+                                    type: "info"
+                                })
+                                return [];
+                            }
+                        }
+                        else {
+                            return [];
+                        }
+
+                    }
+                },
+                "columns": [
+                    {
+                        "title": 'Action',
+                        "defaultContent": '<div class="btn-group"><a href="#" class="btn btn-sm btn-info">Select</a></div>'
+                    },
+                    {
+                        title: 'Sr', render: function (data, type, row, meta) {
+                            return meta.row + meta.settings._iDisplayStart + 1;
+                        }
+                    },
+                    {
+                        title: 'Id', dataL: 'product_id'
+                    },
+                    {
+                        title: 'Name', data: 'product_name'
+                    }
+                    ,
+                    {
+                        title: 'Brand', data: 'brand_name'
+                    },
+                ]
+            });
+            $('#paymentType').on('change', function () {
+                var value = $('#paymentType').val();
+                if (value == 1) {
+                    $('#chequeDetails').show();
+                }
+                else {
+                    $('#chequeDetails').hide();
+                }
+            });
+        });
+    </script>
+}

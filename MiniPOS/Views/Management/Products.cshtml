@@ -1,0 +1,454 @@
+﻿@{
+    ViewBag.Title = "Product";
+}
+@section Styles
+{
+    @Styles.Render("~/plugins/select2")
+    @Styles.Render("~/plugins/datatable")
+    @Styles.Render("~/plugins/sweetAlertStyles")
+    <style>
+        select + .select2-container {
+            width: 100% !important;
+        }
+    </style>
+}
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-9">
+        <h2>Product</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">Dashboard</a>
+            </li>
+            <li>
+                <span>Management</span>
+            </li>
+            <li class="active">
+                <strong>Product</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="ibox ibox-success">
+                <div class="ibox-title">
+                    <h5>Add Product</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label">
+                                    Brand Name
+                                </label>
+                                <select id="list_brandName" class="dropdownlist form-control" data-placeholder="Select Brand"></select>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label">
+                                    Product Name
+                                </label>
+                                <input type="text" placeholder="Enter Product Name" id="txt_productName" class="form-control" value="" />
+                            </div>
+                            <div class="form-group">
+                                <a href="#" id="btnAddProduct" class="btn btn-primary btn-block">Add Product</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="ibox float-e-margins ibox-primary" id="ibox2">
+                <div class="ibox-title">
+                    <h5>Product List</h5>
+                    <div class="ibox-tools">
+                        <a class="collapse-link">
+                            <i class="fa fa-chevron-up"></i>
+                        </a>
+                        <a class="fullscreen-link">
+                            <i class="fa fa-expand"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="ibox-content">
+                    <div class="sk-spinner sk-spinner-fading-circle sk-loading">
+                        <div class="sk-circle1 sk-circle"></div>
+                        <div class="sk-circle2 sk-circle"></div>
+                        <div class="sk-circle3 sk-circle"></div>
+                        <div class="sk-circle4 sk-circle"></div>
+                        <div class="sk-circle5 sk-circle"></div>
+                        <div class="sk-circle6 sk-circle"></div>
+                        <div class="sk-circle7 sk-circle"></div>
+                        <div class="sk-circle8 sk-circle"></div>
+                        <div class="sk-circle9 sk-circle"></div>
+                        <div class="sk-circle10 sk-circle"></div>
+                        <div class="sk-circle11 sk-circle"></div>
+                        <div class="sk-circle12 sk-circle"></div>
+                    </div>
+                    <table class="table table-bordered table-hover table-responsive" id="productList"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="product-model" role="dialog" tabindex="-1" aria-labelledby="product-model" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <!--Modal header-->
+                <div class="modal-header">
+                    <h4 class="modal-title">Update Product</h4>
+                    <button type="button" class="close" data-dismiss="modal"><i class="pci-cross pci-circle"></i></button>
+                </div>
+                <!--Modal body-->
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label">
+                                    Select Brand
+                                </label>
+                                <select id="list_updateBrand" class="dropdownlist form-control" data-placeholder="Select Brand"></select>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label">
+                                    Product Name
+                                </label>
+                                <input type="hidden" id="update_productId" value="" />
+                                <input type="text" placeholder="Enter Product Name" id="update_productName" class="form-control" value="" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a href="#" id="btnUpdateProduct" class="btn btn-success pull-right">Update Product</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts
+{
+    @Scripts.Render("~/bundles/select2")
+    @Scripts.Render("~/bundles/datatable")
+    @Scripts.Render("~/plugins/sweetAlert")
+    <script>
+        var Dtable = null;
+    </script>
+    <script>
+        $(document).ready(function () {
+            $('.dropdownlist').select2({
+                allowClear: false,
+                selectOnClose: true
+            });
+            fetchBrand();
+            Dtable = $('#productList').DataTable({
+                dom: '<"tableTop"l><f><"html5Buttons"B>rt<"tableBottom"i><p>',
+                autoWidth: true,
+                buttons: [
+                    { extend: 'copy', className: 'btn btn-default' },
+                    { extend: 'excel', className: 'btn btn-default' },
+                    { extend: 'csv', className: 'btn btn-default' },
+                    { extend: 'pdf', className: 'btn btn-default' },
+                    { extend: 'print', className: 'btn btn-default' }
+                ],
+                "lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "All"]],
+                "ajax": {
+                    url: '/Management/fetchProductList',
+                    type: 'POST',
+                    "beforeSend": function () { $('#ibox2').children('.ibox-content').toggleClass('sk-loading') },
+                    "complete": function () { $('#ibox2').children('.ibox-content').toggleClass('sk-loading') },
+                    dataSrc: function (data) {
+                        if (data) {
+                            if (data[0].resultCode == "1100")
+                                return data;
+                            else {
+                                swal({
+                                    title: "Info",
+                                    text: data[0].remarks,
+                                    type: "info"
+                                })
+                                return [];
+                            }
+                        }
+                        else {
+                            return [];
+                        }
+
+                    }
+                },
+                "columns": [
+                    {
+                        "title": 'Action',
+                        "defaultContent": '<div class="btn-group"><a href="#" class="btn btn-warning btnEdit"><i class="fa fa-edit"></i></a><a href="#" class="btn btn-danger btnDelete"><i class="fa fa-trash"></i></a></div>'
+                    },
+                    {
+                        title: 'Sr', render: function (data, type, row, meta) {
+                            return meta.row + meta.settings._iDisplayStart + 1;
+                        }
+                    },
+                    {
+                        title: 'Product Name', data: 'product_name', render: function (data, type, row, meta) {
+                            return "<span>" + row.product_name + "</span><input type='hidden' value='" + row.product_id + "'/>"
+                        }
+                    },
+                    {
+                        title: 'Brand Name', data: 'brand_name', render: function (data, type, row, meta) {
+                            return "<span>" + row.brand_name + "</span><input type='hidden' value='" + row.fk_brand + "'/>"
+                        }
+                    },
+                ]
+            });
+            $(document).on('click', ".btnEdit", function (e) {
+                e.preventDefault();
+                var rowData = Dtable.row($(this).parents('tr')).data();
+                var _productId = rowData.product_id;
+                var _productName = rowData.product_name;
+                var _brandId = rowData.fk_brand;
+                if (_productId && _productName) {
+                    $('#product-model').modal('show');
+                    $('#update_productId').val(_productId);
+                    $('#update_productName').val(_productName);
+                    $('#list_updateBrand').val(_brandId).trigger('change');
+                }
+                else {
+                    swal({
+                        title: 'Warning',
+                        type: 'warning',
+                        text: 'There was an error fetching data.'
+                    });
+                }
+
+            });
+            $(document).on('click', ".btnDelete", function (e) {
+                e.preventDefault();
+                var rowData = Dtable.row($(this).parents('tr')).data();
+                var _productId = rowData.product_id;
+                var _productName = rowData.product_name;
+                if (_productId && _productName) {
+                    swal({
+                        title: "Confirm",
+                        text: "Are you sure you want to delete Product '" + _productName + "'?",
+                        type: "error",
+                        showCancelButton: true,
+                        confirmButtonColor: '#d33',
+                        confirmButtonText: "Delete",
+                        closeOnConfirm: true
+                    },
+                    function () {
+                        deleteProduct(_productId);
+                    });
+                }
+                else {
+                    swal({
+                        title: 'Warning',
+                        type: 'warning',
+                        text: 'There was an error fetching data.'
+                    });
+                }
+
+            });
+            $('#btnAddProduct').on('click', function (e) {
+                e.preventDefault();
+                var _productName = $('#txt_productName').val();
+                var _brandId = $('#list_brandName').val();
+                if (_productName) {
+                    addProduct(_productName,_brandId);
+                }
+
+                else {
+                    swal({
+                        title: "Fields Missing",
+                        text: "Please provide Product Name",
+                        type: "warning"
+                    });
+                }
+            });
+            $('#btnUpdateProduct').on('click', function (e) {
+                e.preventDefault();
+                var _productId = $('#update_productId').val();
+                var _productName = $('#update_productName').val();
+                var _brandId = $('#list_updateBrand').val();
+                if (_productName && _productId) {
+
+                    updateProduct(_productId, _productName,_brandId);
+
+                }
+                else {
+                    swal({
+                        title: "Fields Missing",
+                        text: "Please provide Product Name",
+                        type: "warning"
+                    });
+                }
+            });
+        });
+    </script>
+    <script>
+        function fetchBrand() {
+            $.ajax({
+                url: '/Management/fetchBrandList',
+                type: 'POST',
+                success: function (data) {
+                    if (data[0].resultCode == 1100) {
+                        if (data[0].resultCode == 1100) {
+                            var dataArray = [];
+                            for (var i = 0; i < data.length; i++) {
+                                dataArray.push({ "id": data[i].brand_id, "text": data[i].brand_name });
+                            }
+                            $("#list_brandName").select2({ data: dataArray }).trigger("change");
+                            $("#list_updateBrand").select2({ data: dataArray, dropdownParent: $('#list_updateBrand').parent() }).trigger("change");
+
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+    <script>
+        function addProduct(_productName,_brandId) {
+            $.ajax({
+                url: '/Management/addProduct',
+                type: 'POST',
+                data: { productName: _productName, brandId:_brandId },
+                beforeSend: function () {
+                    $('#loadingModal').modal({
+                        show: true,
+                        backdrop: 'static',
+                        keyboard: false
+                    });
+                },
+                complete: function () { $('#loadingModal').modal('hide'); },
+                success: function (data) {
+                    if (data.resultCode == '1100') {
+                        swal({
+                            title: "Success",
+                            text: "Product Details has been added successfully",
+                            type: "success"
+                        });
+                        Dtable.ajax.reload();
+                    }
+                    else if (data.resultCode == "1000") {
+                        swal({
+                            title: "An Error Occurred",
+                            text: "Please contact system admin",
+                            type: "error"
+                        });
+                        console.error(data.remarks);
+                    }
+                    else {
+                        swal({
+                            title: "Warning",
+                            text: data.remarks,
+                            type: "warning"
+                        });
+                    }
+                },
+                error: function (a, b, c) {
+                    swal({
+                        title: "Error",
+                        text: a + "->" + b + "->" + c,
+                        type: "error"
+                    });
+                }
+            });
+
+        }
+    </script>
+    <script>
+        function deleteProduct(_productId) {
+            $.ajax({
+                url: '/Management/deleteProduct',
+                type: 'POST',
+                data: {productId: _productId },
+                beforeSend: function () {
+                    $('#loadingModal').modal({
+                        show: true,
+                        backdrop: 'static',
+                        keyboard: false
+                    });
+                },
+                complete: function () { $('#loadingModal').modal('hide'); },
+                success: function (data) {
+                    if (data.resultCode == '1100') {
+                        swal({
+                            title: "Success",
+                            text: "Product Details has been deleted successfully",
+                            type: "success"
+                        });
+                        Dtable.ajax.reload();
+                    }
+                    else if (data.resultCode == "1000") {
+                        swal({
+                            title: "An Error Occurred",
+                            text: "Please contact system admin",
+                            type: "error"
+                        });
+                        console.error(data.remarks);
+                    }
+                    else {
+                        swal({
+                            title: "Warning",
+                            text: data.remarks,
+                            type: "warning"
+                        });
+                    }
+                },
+                error: function (a, b, c) {
+                    swal({
+                        title: "Error",
+                        text: a + "->" + b + "->" + c,
+                        type: "error"
+                    });
+                }
+            });
+
+        }
+    </script>
+    <script>
+        function updateProduct(_productId,_productName,_brandId) {
+            $.ajax({
+                url: '/Management/updateProduct',
+                type: 'POST',
+                data: { productName: _productName, productId: _productId,brandId:_brandId },
+                success: function (data) {
+                    if (data.resultCode == '1100') {
+                        swal({
+                            title: "Success",
+                            text: "Product Details has been Update successfully",
+                            type: "success"
+                        });
+                        Dtable.ajax.reload();
+                    }
+                    else if (data.resultCode == "1000") {
+                        swal({
+                            title: "An Error Occurred",
+                            text: "Please contact system admin",
+                            type: "error"
+                        });
+                        console.error(data.remarks);
+                    }
+                    else {
+                        swal({
+                            title: "Warning",
+                            text: data.remarks,
+                            type: "warning"
+                        });
+                    }
+                },
+                error: function (a, b, c) {
+                    swal({
+                        title: "Error",
+                        text: a + "->" + b + "->" + c,
+                        type: "error"
+                    });
+                }
+            });
+
+        }
+    </script>
+
+
+}

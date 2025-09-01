@@ -1,0 +1,832 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="db_pos_miniModel.Store" Provider="MySql.Data.MySqlClient" ProviderManifestToken="5.7" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="tbl_accesslist">
+          <Key>
+            <PropertyRef Name="accessList_id" />
+          </Key>
+          <Property Name="accessList_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="accessList_controller" Type="varchar" MaxLength="255" />
+          <Property Name="accessList_action" Type="varchar" MaxLength="255" />
+          <Property Name="accessList_isActive" Type="int" Nullable="false" />
+          <Property Name="accessList_datetime" Type="datetime" Precision="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_brand">
+          <Key>
+            <PropertyRef Name="brand_id" />
+          </Key>
+          <Property Name="brand_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="brand_name" Type="varchar" MaxLength="500" />
+          <Property Name="fk_comapny" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_capital">
+          <Key>
+            <PropertyRef Name="capital_id" />
+          </Key>
+          <Property Name="capital_id" Type="int" Nullable="false" />
+          <Property Name="capital_remarks" Type="text" />
+          <Property Name="capital_datetime" Type="datetime" Precision="0" Nullable="false" />
+          <Property Name="fk_company" Type="int" />
+          <Property Name="capital_amount" Type="double" />
+          <Property Name="capital_transactionDate" Type="datetime" Precision="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_company">
+          <Key>
+            <PropertyRef Name="company_id" />
+          </Key>
+          <Property Name="company_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="company_name" Type="varchar" MaxLength="255" />
+          <Property Name="company_datetime" Type="datetime" Precision="0" Nullable="false" />
+          <Property Name="company_isActive" Type="int" />
+          <Property Name="comapny_contactPerson" Type="varchar" MaxLength="255" />
+          <Property Name="comapny_contactPersonContact" Type="varchar" MaxLength="45" />
+          <Property Name="comapny_contactPersonEmail" Type="varchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="tbl_customer">
+          <Key>
+            <PropertyRef Name="customer_id" />
+          </Key>
+          <Property Name="customer_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="customer_name" Type="varchar" MaxLength="45" />
+          <Property Name="customer_phoneNo" Type="varchar" MaxLength="45" />
+          <Property Name="customer_address" Type="varchar" MaxLength="45" />
+          <Property Name="customer_email" Type="varchar" MaxLength="45" />
+          <Property Name="fk_company" Type="int" />
+          <Property Name="customer_datetime" Type="datetime" Precision="0" Nullable="false" />
+          <Property Name="customer_code" Type="varchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="tbl_entrytype">
+          <Key>
+            <PropertyRef Name="entryType_id" />
+          </Key>
+          <Property Name="entryType_id" Type="int" Nullable="false" />
+          <Property Name="entryType_name" Type="varchar" MaxLength="45" />
+          <Property Name="entryType_isActive" Type="int" Nullable="false" />
+          <Property Name="fk_company" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_expensecategory">
+          <Key>
+            <PropertyRef Name="expenseCategory_id" />
+          </Key>
+          <Property Name="expenseCategory_id" Type="int" Nullable="false" />
+          <Property Name="expenseCategory_name" Type="varchar" MaxLength="500" />
+          <Property Name="expenseCategory_datetime" Type="datetime" Precision="0" Nullable="false" />
+          <Property Name="expenseCategory_isActive" Type="int" Nullable="false" />
+          <Property Name="fk_company" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_expenses">
+          <Key>
+            <PropertyRef Name="expense_id" />
+          </Key>
+          <Property Name="expense_id" Type="int" Nullable="false" />
+          <Property Name="expense_remarks" Type="text" />
+          <Property Name="expense_amount" Type="double" />
+          <Property Name="expense_datetime" Type="datetime" Precision="0" Nullable="false" />
+          <Property Name="expense_tranasactionDate" Type="datetime" Precision="0" Nullable="false" />
+          <Property Name="fk_expenseCategory" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_generalledger">
+          <Key>
+            <PropertyRef Name="ledger_id" />
+          </Key>
+          <Property Name="ledger_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ledger_amount" Type="double" />
+          <Property Name="fk_transactionType" Type="int" />
+          <Property Name="ledger_datetime" Type="datetime" Precision="0" Nullable="false" />
+          <Property Name="ledger_transactionDate" Type="datetime" Precision="0" Nullable="false" />
+          <Property Name="ledger_remarks" Type="text" />
+          <Property Name="fk_purchase" Type="int" />
+          <Property Name="fk_sale" Type="int" />
+          <Property Name="fk_entryType" Type="int" />
+          <Property Name="fk_comapny" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_income">
+          <Key>
+            <PropertyRef Name="income_id" />
+          </Key>
+          <Property Name="income_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="income_remarks" Type="text" />
+          <Property Name="income_datetime" Type="datetime" Precision="0" Nullable="false" />
+          <Property Name="income_transactionDate" Type="datetime" Precision="0" Nullable="false" />
+          <Property Name="income_amount" Type="double" />
+          <Property Name="fk_incomeCategroy" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_incomecategory">
+          <Key>
+            <PropertyRef Name="incomeCategory_id" />
+          </Key>
+          <Property Name="incomeCategory_id" Type="int" Nullable="false" />
+          <Property Name="incomeCategory_name" Type="varchar" MaxLength="500" />
+          <Property Name="fk_company" Type="int" />
+          <Property Name="incomeCategory_datetime" Type="datetime" Precision="0" Nullable="false" />
+          <Property Name="incomeCategory_isActive" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_logo">
+          <Key>
+            <PropertyRef Name="logo_id" />
+          </Key>
+          <Property Name="logo_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="logo_data" Type="mediumtext" />
+          <Property Name="logo_ext" Type="varchar" MaxLength="45" />
+          <Property Name="logo_size" Type="varchar" MaxLength="45" />
+          <Property Name="logo_datetime" Type="datetime" Precision="0" Nullable="false" />
+          <Property Name="fk_company" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_mailingdetails">
+          <Key>
+            <PropertyRef Name="mailing_id" />
+          </Key>
+          <Property Name="mailing_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="mailing_address" Type="text" />
+          <Property Name="mailing_phoneNo" Type="varchar" MaxLength="45" />
+          <Property Name="mailing_email" Type="varchar" MaxLength="255" />
+          <Property Name="mailing_datetime" Type="datetime" Precision="0" Nullable="false" />
+          <Property Name="fk_company" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_product">
+          <Key>
+            <PropertyRef Name="product_id" />
+          </Key>
+          <Property Name="product_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="product_name" Type="varchar" MaxLength="500" />
+          <Property Name="fk_brand" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_rolepermissions">
+          <Key>
+            <PropertyRef Name="permission_id" />
+          </Key>
+          <Property Name="permission_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="permission_controller" Type="varchar" MaxLength="255" />
+          <Property Name="permission_action" Type="varchar" MaxLength="255" />
+          <Property Name="permission_isActive" Type="int" Nullable="false" />
+          <Property Name="permission_datetime" Type="datetime" Precision="0" Nullable="false" />
+          <Property Name="fk_role" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_sku">
+          <Key>
+            <PropertyRef Name="sku_id" />
+          </Key>
+          <Property Name="sku_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="sku_name" Type="varchar" MaxLength="45" />
+          <Property Name="sku_price" Type="int" />
+          <Property Name="sku_packaging" Type="varchar" MaxLength="500" />
+          <Property Name="sku_grammage" Type="varchar" MaxLength="500" />
+          <Property Name="fk_product" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_stock">
+          <Key>
+            <PropertyRef Name="stock_id" />
+          </Key>
+          <Property Name="stock_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="fk_product" Type="int" />
+          <Property Name="stock_quantity" Type="double" />
+          <Property Name="stock_lastUpdateQuantity" Type="double" />
+          <Property Name="stock_lastUpdateDatetime" Type="datetime" Precision="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_stockledger">
+          <Key>
+            <PropertyRef Name="stockLedger_id" />
+          </Key>
+          <Property Name="stockLedger_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="stockLedger_quantity" Type="double" />
+          <Property Name="stockLedger_datetime" Type="datetime" Precision="0" Nullable="false" />
+          <Property Name="fk_product" Type="int" />
+          <Property Name="fk_transactionType" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_supplier">
+          <Key>
+            <PropertyRef Name="supplier_id" />
+          </Key>
+          <Property Name="supplier_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="supplier_name" Type="varchar" MaxLength="255" />
+          <Property Name="supplier_address" Type="varchar" MaxLength="500" />
+          <Property Name="supplier_phoneNo" Type="varchar" MaxLength="45" />
+          <Property Name="supplier_email" Type="varchar" MaxLength="255" />
+          <Property Name="supplier_contactPerson" Type="varchar" MaxLength="255" />
+          <Property Name="supplier_contactPersonPhone" Type="varchar" MaxLength="255" />
+          <Property Name="fk_company" Type="int" />
+          <Property Name="supplier_datetime" Type="datetime" Precision="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_transactiontype">
+          <Key>
+            <PropertyRef Name="transactionType_id" />
+          </Key>
+          <Property Name="transactionType_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="transactionType_name" Type="varchar" MaxLength="45" />
+          <Property Name="transactionType_isActive" Type="int" Nullable="false" />
+          <Property Name="fk_comapny" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_user">
+          <Key>
+            <PropertyRef Name="user_id" />
+          </Key>
+          <Property Name="user_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_name" Type="varchar" MaxLength="255" />
+          <Property Name="user_username" Type="varchar" MaxLength="45" />
+          <Property Name="user_password" Type="varchar" MaxLength="45" />
+          <Property Name="user_email" Type="varchar" MaxLength="255" />
+          <Property Name="user_phoneNo" Type="varchar" MaxLength="45" />
+          <Property Name="user_designation" Type="varchar" MaxLength="255" />
+          <Property Name="fk_role" Type="int" />
+          <Property Name="fk_company" Type="int" />
+          <Property Name="user_datetime" Type="datetime" Precision="0" Nullable="false" />
+          <Property Name="user_isActive" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_userroles">
+          <Key>
+            <PropertyRef Name="role_id" />
+          </Key>
+          <Property Name="role_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="role_name" Type="varchar" MaxLength="45" />
+          <Property Name="role_isActive" Type="int" Nullable="false" />
+          <Property Name="role_datetime" Type="datetime" Precision="0" Nullable="false" />
+        </EntityType>
+        <EntityContainer Name="db_pos_miniModelStoreContainer">
+          <EntitySet Name="tbl_accesslist" EntityType="Self.tbl_accesslist" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_brand" EntityType="Self.tbl_brand" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_capital" EntityType="Self.tbl_capital" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_company" EntityType="Self.tbl_company" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_customer" EntityType="Self.tbl_customer" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_entrytype" EntityType="Self.tbl_entrytype" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_expensecategory" EntityType="Self.tbl_expensecategory" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_expenses" EntityType="Self.tbl_expenses" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_generalledger" EntityType="Self.tbl_generalledger" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_income" EntityType="Self.tbl_income" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_incomecategory" EntityType="Self.tbl_incomecategory" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_logo" EntityType="Self.tbl_logo" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_mailingdetails" EntityType="Self.tbl_mailingdetails" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_product" EntityType="Self.tbl_product" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_rolepermissions" EntityType="Self.tbl_rolepermissions" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_sku" EntityType="Self.tbl_sku" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_stock" EntityType="Self.tbl_stock" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_stockledger" EntityType="Self.tbl_stockledger" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_supplier" EntityType="Self.tbl_supplier" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_transactiontype" EntityType="Self.tbl_transactiontype" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_user" EntityType="Self.tbl_user" Schema="db_pos_mini" store:Type="Tables" />
+          <EntitySet Name="tbl_userroles" EntityType="Self.tbl_userroles" Schema="db_pos_mini" store:Type="Tables" />
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="db_pos_miniModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="tbl_accesslist">
+          <Key>
+            <PropertyRef Name="accessList_id" />
+          </Key>
+          <Property Name="accessList_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="accessList_controller" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="accessList_action" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="accessList_isActive" Type="Int32" Nullable="false" />
+          <Property Name="accessList_datetime" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_brand">
+          <Key>
+            <PropertyRef Name="brand_id" />
+          </Key>
+          <Property Name="brand_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="brand_name" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="fk_comapny" Type="Int32" />
+        </EntityType>
+        <EntityType Name="tbl_capital">
+          <Key>
+            <PropertyRef Name="capital_id" />
+          </Key>
+          <Property Name="capital_id" Type="Int32" Nullable="false" />
+          <Property Name="capital_remarks" Type="String" MaxLength="65535" FixedLength="false" Unicode="false" />
+          <Property Name="capital_datetime" Type="DateTime" Nullable="false" />
+          <Property Name="fk_company" Type="Int32" />
+          <Property Name="capital_amount" Type="Double" />
+          <Property Name="capital_transactionDate" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_company">
+          <Key>
+            <PropertyRef Name="company_id" />
+          </Key>
+          <Property Name="company_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="company_name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="company_datetime" Type="DateTime" Nullable="false" />
+          <Property Name="company_isActive" Type="Int32" />
+          <Property Name="comapny_contactPerson" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="comapny_contactPersonContact" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="comapny_contactPersonEmail" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="tbl_customer">
+          <Key>
+            <PropertyRef Name="customer_id" />
+          </Key>
+          <Property Name="customer_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="customer_name" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="customer_phoneNo" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="customer_address" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="customer_email" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="fk_company" Type="Int32" />
+          <Property Name="customer_datetime" Type="DateTime" Nullable="false" />
+          <Property Name="customer_code" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="tbl_entrytype">
+          <Key>
+            <PropertyRef Name="entryType_id" />
+          </Key>
+          <Property Name="entryType_id" Type="Int32" Nullable="false" />
+          <Property Name="entryType_name" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="entryType_isActive" Type="Int32" Nullable="false" />
+          <Property Name="fk_company" Type="Int32" />
+        </EntityType>
+        <EntityType Name="tbl_expensecategory">
+          <Key>
+            <PropertyRef Name="expenseCategory_id" />
+          </Key>
+          <Property Name="expenseCategory_id" Type="Int32" Nullable="false" />
+          <Property Name="expenseCategory_name" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="expenseCategory_datetime" Type="DateTime" Nullable="false" />
+          <Property Name="expenseCategory_isActive" Type="Int32" Nullable="false" />
+          <Property Name="fk_company" Type="Int32" />
+        </EntityType>
+        <EntityType Name="tbl_expenses">
+          <Key>
+            <PropertyRef Name="expense_id" />
+          </Key>
+          <Property Name="expense_id" Type="Int32" Nullable="false" />
+          <Property Name="expense_remarks" Type="String" MaxLength="65535" FixedLength="false" Unicode="false" />
+          <Property Name="expense_amount" Type="Double" />
+          <Property Name="expense_datetime" Type="DateTime" Nullable="false" />
+          <Property Name="expense_tranasactionDate" Type="DateTime" Nullable="false" />
+          <Property Name="fk_expenseCategory" Type="Int32" />
+        </EntityType>
+        <EntityType Name="tbl_generalledger">
+          <Key>
+            <PropertyRef Name="ledger_id" />
+          </Key>
+          <Property Name="ledger_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ledger_amount" Type="Double" />
+          <Property Name="fk_transactionType" Type="Int32" />
+          <Property Name="ledger_datetime" Type="DateTime" Nullable="false" />
+          <Property Name="ledger_transactionDate" Type="DateTime" Nullable="false" />
+          <Property Name="ledger_remarks" Type="String" MaxLength="65535" FixedLength="false" Unicode="false" />
+          <Property Name="fk_purchase" Type="Int32" />
+          <Property Name="fk_sale" Type="Int32" />
+          <Property Name="fk_entryType" Type="Int32" />
+          <Property Name="fk_comapny" Type="Int32" />
+        </EntityType>
+        <EntityType Name="tbl_income">
+          <Key>
+            <PropertyRef Name="income_id" />
+          </Key>
+          <Property Name="income_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="income_remarks" Type="String" MaxLength="65535" FixedLength="false" Unicode="false" />
+          <Property Name="income_datetime" Type="DateTime" Nullable="false" />
+          <Property Name="income_transactionDate" Type="DateTime" Nullable="false" />
+          <Property Name="income_amount" Type="Double" />
+          <Property Name="fk_incomeCategroy" Type="Int32" />
+        </EntityType>
+        <EntityType Name="tbl_incomecategory">
+          <Key>
+            <PropertyRef Name="incomeCategory_id" />
+          </Key>
+          <Property Name="incomeCategory_id" Type="Int32" Nullable="false" />
+          <Property Name="incomeCategory_name" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="fk_company" Type="Int32" />
+          <Property Name="incomeCategory_datetime" Type="DateTime" Nullable="false" />
+          <Property Name="incomeCategory_isActive" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_logo">
+          <Key>
+            <PropertyRef Name="logo_id" />
+          </Key>
+          <Property Name="logo_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="logo_data" Type="String" MaxLength="16777215" FixedLength="false" Unicode="false" />
+          <Property Name="logo_ext" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="logo_size" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="logo_datetime" Type="DateTime" Nullable="false" />
+          <Property Name="fk_company" Type="Int32" />
+        </EntityType>
+        <EntityType Name="tbl_mailingdetails">
+          <Key>
+            <PropertyRef Name="mailing_id" />
+          </Key>
+          <Property Name="mailing_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="mailing_address" Type="String" MaxLength="65535" FixedLength="false" Unicode="false" />
+          <Property Name="mailing_phoneNo" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="mailing_email" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="mailing_datetime" Type="DateTime" Nullable="false" />
+          <Property Name="fk_company" Type="Int32" />
+        </EntityType>
+        <EntityType Name="tbl_product">
+          <Key>
+            <PropertyRef Name="product_id" />
+          </Key>
+          <Property Name="product_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="product_name" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="fk_brand" Type="Int32" />
+        </EntityType>
+        <EntityType Name="tbl_rolepermissions">
+          <Key>
+            <PropertyRef Name="permission_id" />
+          </Key>
+          <Property Name="permission_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="permission_controller" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="permission_action" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="permission_isActive" Type="Int32" Nullable="false" />
+          <Property Name="permission_datetime" Type="DateTime" Nullable="false" />
+          <Property Name="fk_role" Type="Int32" />
+        </EntityType>
+        <EntityType Name="tbl_sku">
+          <Key>
+            <PropertyRef Name="sku_id" />
+          </Key>
+          <Property Name="sku_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="sku_name" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="sku_price" Type="Int32" />
+          <Property Name="sku_packaging" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="sku_grammage" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="fk_product" Type="Int32" />
+        </EntityType>
+        <EntityType Name="tbl_stock">
+          <Key>
+            <PropertyRef Name="stock_id" />
+          </Key>
+          <Property Name="stock_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="fk_product" Type="Int32" />
+          <Property Name="stock_quantity" Type="Double" />
+          <Property Name="stock_lastUpdateQuantity" Type="Double" />
+          <Property Name="stock_lastUpdateDatetime" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_stockledger">
+          <Key>
+            <PropertyRef Name="stockLedger_id" />
+          </Key>
+          <Property Name="stockLedger_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="stockLedger_quantity" Type="Double" />
+          <Property Name="stockLedger_datetime" Type="DateTime" Nullable="false" />
+          <Property Name="fk_product" Type="Int32" />
+          <Property Name="fk_transactionType" Type="Int32" />
+        </EntityType>
+        <EntityType Name="tbl_supplier">
+          <Key>
+            <PropertyRef Name="supplier_id" />
+          </Key>
+          <Property Name="supplier_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="supplier_name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="supplier_address" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="supplier_phoneNo" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="supplier_email" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="supplier_contactPerson" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="supplier_contactPersonPhone" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="fk_company" Type="Int32" />
+          <Property Name="supplier_datetime" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_transactiontype">
+          <Key>
+            <PropertyRef Name="transactionType_id" />
+          </Key>
+          <Property Name="transactionType_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="transactionType_name" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="transactionType_isActive" Type="Int32" Nullable="false" />
+          <Property Name="fk_comapny" Type="Int32" />
+        </EntityType>
+        <EntityType Name="tbl_user">
+          <Key>
+            <PropertyRef Name="user_id" />
+          </Key>
+          <Property Name="user_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="user_username" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="user_password" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="user_email" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="user_phoneNo" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="user_designation" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="fk_role" Type="Int32" />
+          <Property Name="fk_company" Type="Int32" />
+          <Property Name="user_datetime" Type="DateTime" Nullable="false" />
+          <Property Name="user_isActive" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_userroles">
+          <Key>
+            <PropertyRef Name="role_id" />
+          </Key>
+          <Property Name="role_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="role_name" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="role_isActive" Type="Int32" Nullable="false" />
+          <Property Name="role_datetime" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityContainer Name="db_pos_miniEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="tbl_accesslist" EntityType="Self.tbl_accesslist" />
+          <EntitySet Name="tbl_brand" EntityType="Self.tbl_brand" />
+          <EntitySet Name="tbl_capital" EntityType="Self.tbl_capital" />
+          <EntitySet Name="tbl_company" EntityType="Self.tbl_company" />
+          <EntitySet Name="tbl_customer" EntityType="Self.tbl_customer" />
+          <EntitySet Name="tbl_entrytype" EntityType="Self.tbl_entrytype" />
+          <EntitySet Name="tbl_expensecategory" EntityType="Self.tbl_expensecategory" />
+          <EntitySet Name="tbl_expenses" EntityType="Self.tbl_expenses" />
+          <EntitySet Name="tbl_generalledger" EntityType="Self.tbl_generalledger" />
+          <EntitySet Name="tbl_income" EntityType="Self.tbl_income" />
+          <EntitySet Name="tbl_incomecategory" EntityType="Self.tbl_incomecategory" />
+          <EntitySet Name="tbl_logo" EntityType="Self.tbl_logo" />
+          <EntitySet Name="tbl_mailingdetails" EntityType="Self.tbl_mailingdetails" />
+          <EntitySet Name="tbl_product" EntityType="Self.tbl_product" />
+          <EntitySet Name="tbl_rolepermissions" EntityType="Self.tbl_rolepermissions" />
+          <EntitySet Name="tbl_sku" EntityType="Self.tbl_sku" />
+          <EntitySet Name="tbl_stock" EntityType="Self.tbl_stock" />
+          <EntitySet Name="tbl_stockledger" EntityType="Self.tbl_stockledger" />
+          <EntitySet Name="tbl_supplier" EntityType="Self.tbl_supplier" />
+          <EntitySet Name="tbl_transactiontype" EntityType="Self.tbl_transactiontype" />
+          <EntitySet Name="tbl_user" EntityType="Self.tbl_user" />
+          <EntitySet Name="tbl_userroles" EntityType="Self.tbl_userroles" />
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="db_pos_miniModelStoreContainer" CdmEntityContainer="db_pos_miniEntities">
+          <EntitySetMapping Name="tbl_accesslist">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_accesslist">
+              <MappingFragment StoreEntitySet="tbl_accesslist">
+                <ScalarProperty Name="accessList_id" ColumnName="accessList_id" />
+                <ScalarProperty Name="accessList_controller" ColumnName="accessList_controller" />
+                <ScalarProperty Name="accessList_action" ColumnName="accessList_action" />
+                <ScalarProperty Name="accessList_isActive" ColumnName="accessList_isActive" />
+                <ScalarProperty Name="accessList_datetime" ColumnName="accessList_datetime" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_brand">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_brand">
+              <MappingFragment StoreEntitySet="tbl_brand">
+                <ScalarProperty Name="brand_id" ColumnName="brand_id" />
+                <ScalarProperty Name="brand_name" ColumnName="brand_name" />
+                <ScalarProperty Name="fk_comapny" ColumnName="fk_comapny" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_capital">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_capital">
+              <MappingFragment StoreEntitySet="tbl_capital">
+                <ScalarProperty Name="capital_id" ColumnName="capital_id" />
+                <ScalarProperty Name="capital_remarks" ColumnName="capital_remarks" />
+                <ScalarProperty Name="capital_datetime" ColumnName="capital_datetime" />
+                <ScalarProperty Name="fk_company" ColumnName="fk_company" />
+                <ScalarProperty Name="capital_amount" ColumnName="capital_amount" />
+                <ScalarProperty Name="capital_transactionDate" ColumnName="capital_transactionDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_company">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_company">
+              <MappingFragment StoreEntitySet="tbl_company">
+                <ScalarProperty Name="company_id" ColumnName="company_id" />
+                <ScalarProperty Name="company_name" ColumnName="company_name" />
+                <ScalarProperty Name="company_datetime" ColumnName="company_datetime" />
+                <ScalarProperty Name="company_isActive" ColumnName="company_isActive" />
+                <ScalarProperty Name="comapny_contactPerson" ColumnName="comapny_contactPerson" />
+                <ScalarProperty Name="comapny_contactPersonContact" ColumnName="comapny_contactPersonContact" />
+                <ScalarProperty Name="comapny_contactPersonEmail" ColumnName="comapny_contactPersonEmail" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_customer">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_customer">
+              <MappingFragment StoreEntitySet="tbl_customer">
+                <ScalarProperty Name="customer_id" ColumnName="customer_id" />
+                <ScalarProperty Name="customer_name" ColumnName="customer_name" />
+                <ScalarProperty Name="customer_phoneNo" ColumnName="customer_phoneNo" />
+                <ScalarProperty Name="customer_address" ColumnName="customer_address" />
+                <ScalarProperty Name="customer_email" ColumnName="customer_email" />
+                <ScalarProperty Name="fk_company" ColumnName="fk_company" />
+                <ScalarProperty Name="customer_datetime" ColumnName="customer_datetime" />
+                <ScalarProperty Name="customer_code" ColumnName="customer_code" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_entrytype">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_entrytype">
+              <MappingFragment StoreEntitySet="tbl_entrytype">
+                <ScalarProperty Name="entryType_id" ColumnName="entryType_id" />
+                <ScalarProperty Name="entryType_name" ColumnName="entryType_name" />
+                <ScalarProperty Name="entryType_isActive" ColumnName="entryType_isActive" />
+                <ScalarProperty Name="fk_company" ColumnName="fk_company" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_expensecategory">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_expensecategory">
+              <MappingFragment StoreEntitySet="tbl_expensecategory">
+                <ScalarProperty Name="expenseCategory_id" ColumnName="expenseCategory_id" />
+                <ScalarProperty Name="expenseCategory_name" ColumnName="expenseCategory_name" />
+                <ScalarProperty Name="expenseCategory_datetime" ColumnName="expenseCategory_datetime" />
+                <ScalarProperty Name="expenseCategory_isActive" ColumnName="expenseCategory_isActive" />
+                <ScalarProperty Name="fk_company" ColumnName="fk_company" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_expenses">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_expenses">
+              <MappingFragment StoreEntitySet="tbl_expenses">
+                <ScalarProperty Name="expense_id" ColumnName="expense_id" />
+                <ScalarProperty Name="expense_remarks" ColumnName="expense_remarks" />
+                <ScalarProperty Name="expense_amount" ColumnName="expense_amount" />
+                <ScalarProperty Name="expense_datetime" ColumnName="expense_datetime" />
+                <ScalarProperty Name="expense_tranasactionDate" ColumnName="expense_tranasactionDate" />
+                <ScalarProperty Name="fk_expenseCategory" ColumnName="fk_expenseCategory" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_generalledger">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_generalledger">
+              <MappingFragment StoreEntitySet="tbl_generalledger">
+                <ScalarProperty Name="ledger_id" ColumnName="ledger_id" />
+                <ScalarProperty Name="ledger_amount" ColumnName="ledger_amount" />
+                <ScalarProperty Name="fk_transactionType" ColumnName="fk_transactionType" />
+                <ScalarProperty Name="ledger_datetime" ColumnName="ledger_datetime" />
+                <ScalarProperty Name="ledger_transactionDate" ColumnName="ledger_transactionDate" />
+                <ScalarProperty Name="ledger_remarks" ColumnName="ledger_remarks" />
+                <ScalarProperty Name="fk_purchase" ColumnName="fk_purchase" />
+                <ScalarProperty Name="fk_sale" ColumnName="fk_sale" />
+                <ScalarProperty Name="fk_entryType" ColumnName="fk_entryType" />
+                <ScalarProperty Name="fk_comapny" ColumnName="fk_comapny" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_income">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_income">
+              <MappingFragment StoreEntitySet="tbl_income">
+                <ScalarProperty Name="income_id" ColumnName="income_id" />
+                <ScalarProperty Name="income_remarks" ColumnName="income_remarks" />
+                <ScalarProperty Name="income_datetime" ColumnName="income_datetime" />
+                <ScalarProperty Name="income_transactionDate" ColumnName="income_transactionDate" />
+                <ScalarProperty Name="income_amount" ColumnName="income_amount" />
+                <ScalarProperty Name="fk_incomeCategroy" ColumnName="fk_incomeCategroy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_incomecategory">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_incomecategory">
+              <MappingFragment StoreEntitySet="tbl_incomecategory">
+                <ScalarProperty Name="incomeCategory_id" ColumnName="incomeCategory_id" />
+                <ScalarProperty Name="incomeCategory_name" ColumnName="incomeCategory_name" />
+                <ScalarProperty Name="fk_company" ColumnName="fk_company" />
+                <ScalarProperty Name="incomeCategory_datetime" ColumnName="incomeCategory_datetime" />
+                <ScalarProperty Name="incomeCategory_isActive" ColumnName="incomeCategory_isActive" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_logo">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_logo">
+              <MappingFragment StoreEntitySet="tbl_logo">
+                <ScalarProperty Name="logo_id" ColumnName="logo_id" />
+                <ScalarProperty Name="logo_data" ColumnName="logo_data" />
+                <ScalarProperty Name="logo_ext" ColumnName="logo_ext" />
+                <ScalarProperty Name="logo_size" ColumnName="logo_size" />
+                <ScalarProperty Name="logo_datetime" ColumnName="logo_datetime" />
+                <ScalarProperty Name="fk_company" ColumnName="fk_company" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_mailingdetails">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_mailingdetails">
+              <MappingFragment StoreEntitySet="tbl_mailingdetails">
+                <ScalarProperty Name="mailing_id" ColumnName="mailing_id" />
+                <ScalarProperty Name="mailing_address" ColumnName="mailing_address" />
+                <ScalarProperty Name="mailing_phoneNo" ColumnName="mailing_phoneNo" />
+                <ScalarProperty Name="mailing_email" ColumnName="mailing_email" />
+                <ScalarProperty Name="mailing_datetime" ColumnName="mailing_datetime" />
+                <ScalarProperty Name="fk_company" ColumnName="fk_company" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_product">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_product">
+              <MappingFragment StoreEntitySet="tbl_product">
+                <ScalarProperty Name="product_id" ColumnName="product_id" />
+                <ScalarProperty Name="product_name" ColumnName="product_name" />
+                <ScalarProperty Name="fk_brand" ColumnName="fk_brand" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_rolepermissions">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_rolepermissions">
+              <MappingFragment StoreEntitySet="tbl_rolepermissions">
+                <ScalarProperty Name="permission_id" ColumnName="permission_id" />
+                <ScalarProperty Name="permission_controller" ColumnName="permission_controller" />
+                <ScalarProperty Name="permission_action" ColumnName="permission_action" />
+                <ScalarProperty Name="permission_isActive" ColumnName="permission_isActive" />
+                <ScalarProperty Name="permission_datetime" ColumnName="permission_datetime" />
+                <ScalarProperty Name="fk_role" ColumnName="fk_role" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_sku">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_sku">
+              <MappingFragment StoreEntitySet="tbl_sku">
+                <ScalarProperty Name="sku_id" ColumnName="sku_id" />
+                <ScalarProperty Name="sku_name" ColumnName="sku_name" />
+                <ScalarProperty Name="sku_price" ColumnName="sku_price" />
+                <ScalarProperty Name="sku_packaging" ColumnName="sku_packaging" />
+                <ScalarProperty Name="sku_grammage" ColumnName="sku_grammage" />
+                <ScalarProperty Name="fk_product" ColumnName="fk_product" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_stock">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_stock">
+              <MappingFragment StoreEntitySet="tbl_stock">
+                <ScalarProperty Name="stock_id" ColumnName="stock_id" />
+                <ScalarProperty Name="fk_product" ColumnName="fk_product" />
+                <ScalarProperty Name="stock_quantity" ColumnName="stock_quantity" />
+                <ScalarProperty Name="stock_lastUpdateQuantity" ColumnName="stock_lastUpdateQuantity" />
+                <ScalarProperty Name="stock_lastUpdateDatetime" ColumnName="stock_lastUpdateDatetime" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_stockledger">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_stockledger">
+              <MappingFragment StoreEntitySet="tbl_stockledger">
+                <ScalarProperty Name="stockLedger_id" ColumnName="stockLedger_id" />
+                <ScalarProperty Name="stockLedger_quantity" ColumnName="stockLedger_quantity" />
+                <ScalarProperty Name="stockLedger_datetime" ColumnName="stockLedger_datetime" />
+                <ScalarProperty Name="fk_product" ColumnName="fk_product" />
+                <ScalarProperty Name="fk_transactionType" ColumnName="fk_transactionType" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_supplier">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_supplier">
+              <MappingFragment StoreEntitySet="tbl_supplier">
+                <ScalarProperty Name="supplier_id" ColumnName="supplier_id" />
+                <ScalarProperty Name="supplier_name" ColumnName="supplier_name" />
+                <ScalarProperty Name="supplier_address" ColumnName="supplier_address" />
+                <ScalarProperty Name="supplier_phoneNo" ColumnName="supplier_phoneNo" />
+                <ScalarProperty Name="supplier_email" ColumnName="supplier_email" />
+                <ScalarProperty Name="supplier_contactPerson" ColumnName="supplier_contactPerson" />
+                <ScalarProperty Name="supplier_contactPersonPhone" ColumnName="supplier_contactPersonPhone" />
+                <ScalarProperty Name="fk_company" ColumnName="fk_company" />
+                <ScalarProperty Name="supplier_datetime" ColumnName="supplier_datetime" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_transactiontype">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_transactiontype">
+              <MappingFragment StoreEntitySet="tbl_transactiontype">
+                <ScalarProperty Name="transactionType_id" ColumnName="transactionType_id" />
+                <ScalarProperty Name="transactionType_name" ColumnName="transactionType_name" />
+                <ScalarProperty Name="transactionType_isActive" ColumnName="transactionType_isActive" />
+                <ScalarProperty Name="fk_comapny" ColumnName="fk_comapny" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_user">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_user">
+              <MappingFragment StoreEntitySet="tbl_user">
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="user_name" ColumnName="user_name" />
+                <ScalarProperty Name="user_username" ColumnName="user_username" />
+                <ScalarProperty Name="user_password" ColumnName="user_password" />
+                <ScalarProperty Name="user_email" ColumnName="user_email" />
+                <ScalarProperty Name="user_phoneNo" ColumnName="user_phoneNo" />
+                <ScalarProperty Name="user_designation" ColumnName="user_designation" />
+                <ScalarProperty Name="fk_role" ColumnName="fk_role" />
+                <ScalarProperty Name="fk_company" ColumnName="fk_company" />
+                <ScalarProperty Name="user_datetime" ColumnName="user_datetime" />
+                <ScalarProperty Name="user_isActive" ColumnName="user_isActive" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_userroles">
+            <EntityTypeMapping TypeName="db_pos_miniModel.tbl_userroles">
+              <MappingFragment StoreEntitySet="tbl_userroles">
+                <ScalarProperty Name="role_id" ColumnName="role_id" />
+                <ScalarProperty Name="role_name" ColumnName="role_name" />
+                <ScalarProperty Name="role_isActive" ColumnName="role_isActive" />
+                <ScalarProperty Name="role_datetime" ColumnName="role_datetime" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

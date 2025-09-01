@@ -1,0 +1,269 @@
+﻿@{
+    ViewBag.Title = "Supplier";
+}
+@section Styles
+{
+
+    @Styles.Render("~/plugins/datatable")
+    @Styles.Render("~/plugins/sweetAlertStyles")
+
+}
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-9">
+        <h2>Supplier</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">Dashboard</a>
+            </li>
+            <li>
+                <span>Management</span>
+            </li>
+            <li class="active">
+                <strong>Supplier</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="ibox ibox-success">
+                <div class="ibox-title">
+                    <h5>Add Supplier</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label">
+                                    Supplier Code
+                                </label>
+                                <input type="text" placeholder="Enter Supplier Code" id="txt_supplierCode" class="form-control" value="" />
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label">
+                                    Supplier Name
+                                </label>
+                                <input type="text" placeholder="Enter Supplier Name" id="txt_supplierName" class="form-control" value="" />
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label">
+                                    Supplier Phone
+                                </label>
+                                <input type="text" placeholder="Enter Supplier Phone" id="txt_supplierPhone" class="form-control" value="" />
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label">
+                                    Supplier Email
+                                </label>
+                                <input type="text" placeholder="Enter Supplier Email" id="txt_supplierEmail" class="form-control" value="" />
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label">
+                                    Supplier Contact Person
+                                </label>
+                                <input type="text" placeholder="Enter Contact Person Name" id="txt_supplierContactPerson" class="form-control" value="" />
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label">
+                                    Supplier Contact Person Phone
+                                </label>
+                                <input type="text" placeholder="Enter Contact Person Phone" id="txt_supplierContactpersonPhone" class="form-control" value="" />
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label">
+                                    Mailing Address
+                                </label>
+                                <textarea cols="1" rows="5" class="form-control" id="txt_mailingAddress" placeholder="Mailing Address"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <a href="#" id="btnAddSupplier" class="btn btn-warning btn-block">Add Supplier</a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="ibox float-e-margins ibox-primary" id="ibox2">
+                <div class="ibox-title">
+                    <h5>Supplier List</h5>
+                    <div class="ibox-tools">
+                        <a class="collapse-link">
+                            <i class="fa fa-chevron-up"></i>
+                        </a>
+                        <a class="fullscreen-link">
+                            <i class="fa fa-expand"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="ibox-content">
+                    <div class="sk-spinner sk-spinner-fading-circle sk-loading">
+                        <div class="sk-circle1 sk-circle"></div>
+                        <div class="sk-circle2 sk-circle"></div>
+                        <div class="sk-circle3 sk-circle"></div>
+                        <div class="sk-circle4 sk-circle"></div>
+                        <div class="sk-circle5 sk-circle"></div>
+                        <div class="sk-circle6 sk-circle"></div>
+                        <div class="sk-circle7 sk-circle"></div>
+                        <div class="sk-circle8 sk-circle"></div>
+                        <div class="sk-circle9 sk-circle"></div>
+                        <div class="sk-circle10 sk-circle"></div>
+                        <div class="sk-circle11 sk-circle"></div>
+                        <div class="sk-circle12 sk-circle"></div>
+                    </div>
+                    <table class="table table-bordered table-hover table-responsive" id="SupplierList"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts
+{
+    @Scripts.Render("~/bundles/datatable")
+    @Scripts.Render("~/plugins/sweetAlert")
+    <script>
+        $(document).ready(function () {
+            Dtable = $('#SupplierList').DataTable({
+                dom: '<"tableTop"l><f><"html5Buttons"B>rt<"tableBottom"i><p>',
+                autoWidth: true,
+                scrollX:true,
+                buttons: [
+                    { extend: 'copy', className: 'btn btn-default' },
+                    { extend: 'excel', className: 'btn btn-default' },
+                    { extend: 'csv', className: 'btn btn-default' },
+                    { extend: 'pdf', className: 'btn btn-default' },
+                    { extend: 'print', className: 'btn btn-default' }
+                ],
+                "lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "All"]],
+                "ajax": {
+                    url: '/Management/listSupplier',
+                    type: 'POST',
+                    "beforeSend": function () { $('#ibox2').children('.ibox-content').toggleClass('sk-loading') },
+                    "complete": function () { $('#ibox2').children('.ibox-content').toggleClass('sk-loading') },
+                    dataSrc: function (data) {
+                        if (data) {
+                            if (data[0].resultCode == "1100")
+                                return data;
+                            else {
+                                swal({
+                                    title: "Info",
+                                    text: data[0].remarks,
+                                    type: "info"
+                                })
+                                return [];
+                            }
+                        }
+                        else {
+                            return [];
+                        }
+
+                    }
+                },
+                "columns": [
+                    {
+                        "title": 'Action',
+                        "defaultContent": '<div class="btn-group"><a href="#" class="btn btn-sm btn-danger"><i class="fa fa-edit"></i></a><a href="#" class="btn btn-sm btn-danger"><i class="fa fa-trash"></i></a></div>'
+                    },
+                    {
+                        title: 'Sr', render: function (data, type, row, meta) {
+                            return meta.row + meta.settings._iDisplayStart + 1;
+                        }
+                    },
+                    {
+                        title: 'Id', data: 'supplier_id'
+                    },
+                    {
+                        title: 'Code', data: 'supplier_code'
+                    },
+                    {
+                        title: 'Name', data: 'supplier_name'
+                    },
+
+                    {
+                        title: 'Phone', data: 'supplier_phoneNo'
+                    },
+
+                    {
+                        title: 'Email', data: 'supplier_email'
+                    },
+
+                    {
+                        title: 'Contact Person', data: 'supplier_contactPerson'
+                    },
+
+                    {
+                        title: 'Contact Person Phone', data: 'supplier_contactPersonPhone'
+                    },
+                    {
+                        title: 'Address', data: 'supplier_address'
+                    },
+                ]
+            });
+            $('#btnAddSupplier').on('click', function (e) {
+                e.preventDefault();
+                var _supplierCode = $('#txt_supplierCode').val();
+                var _supplierName = $('#txt_supplierName').val();
+                var _supplierPhone = $('#txt_supplierPhone').val();
+                var _supplierEmail = $('#txt_supplierEmail').val();
+                var _supplierContactPerson = $('#txt_supplierContactPerson').val();
+                var _supplierContactpersonPhone = $('#txt_supplierContactpersonPhone').val();
+                var _mailingAddress = $('#txt_mailingAddress').val();
+
+                if (_supplierCode && _supplierName && _supplierPhone && _supplierEmail && _supplierContactPerson && _supplierContactpersonPhone && _mailingAddress) {
+
+                    $.ajax({
+                        url: '/Management/addSupplier',
+                        type: 'POST',
+                        data: { companyName: _supplierCode, supplierName: _supplierName, supplierPhoneNo: _supplierPhone, supplierEmail: _supplierEmail, supplierContactPerson: _supplierContactPerson, supplierContactPersonPhone: _supplierContactpersonPhone, supplierAddress: _mailingAddress },
+                        beforeSend: function () {
+                           
+                        },
+                        complete: function () {  },
+                        success: function (data) {
+                            if (data.resultCode == '1100') {
+                                swal({
+                                    title: "Success",
+                                    text: "Supplier Details has been Add successfully",
+                                    type: "success"
+                                });
+
+                            }
+                            else if (data.resultCode == "1000") {
+                                swal({
+                                    title: "An Error Occurred",
+                                    text: "Please contact system admin",
+                                    type: "error"
+                                });
+                                console.error(data.remarks);
+                            }
+                            else {
+                                swal({
+                                    title: "Warning",
+                                    text: data.remarks,
+                                    type: "warning"
+                                });
+                            }
+                        },
+                        error: function (a, b, c) {
+                            swal({
+                                title: "Error",
+                                text: a + "->" + b + "->" + c,
+                                type: "error"
+                            });
+                        }
+                    });
+
+                }
+                else {
+                    swal({
+                        title: "Fields Missing",
+                        text: "Please provide Fields",
+                        type: "warning"
+                    });
+                }
+            });
+        });
+    </script>
+}
